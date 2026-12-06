@@ -7,7 +7,7 @@
 
 A premium, minimalist, cross-platform desktop email client for Gmail and Microsoft Outlook accounts, unified in one calm interface.
 
-> **Status: pre-alpha, design phase.** Nothing here is production-ready and there are no releases. Milestone 0 (identity, docs) is done. Milestone 1 (interactive prototype with fictional mock data) is built and awaiting review. No email provider is connected and no real mail is touched.
+> **Status: pre-alpha, design phase.** Nothing here is production-ready and there are no releases. Milestone 0 (identity, docs) is done. Milestone 1 (interactive prototype with fictional mock data) is approved. Milestone 2 (Tauri shell, encrypted SQLite, credential storage, provider abstraction) is built and awaiting review. No email provider is connected and no real mail is touched.
 
 ## Run the prototype
 
@@ -16,7 +16,14 @@ npm install
 npm run dev
 ```
 
-Then open http://localhost:5173. `npm test` runs the state tests, `npm run build` type-checks and builds.
+Then open http://localhost:5173 (browser prototype, mock data only).
+
+Desktop app (needs Rust, MSVC build tools and WebView2; on Windows also Strawberry Perl first on `PATH` to build SQLCipher/OpenSSL):
+
+```
+npx tauri dev
+```
+ `npm test` runs the state tests, `npm run build` type-checks and builds.
 
 ## What it is
 

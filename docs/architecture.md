@@ -28,17 +28,17 @@ Scopes `Mail.ReadWrite`, `Mail.Send`, `offline_access`, `User.Read` **(verify)**
 System-browser authorization code flow with PKCE and a loopback redirect (`127.0.0.1:<random port>`). Use the `oauth2` crate **(verify)**. Public clients: no client secret is shipped or committed; client IDs come from local config/env, not the repo. If Google insists on a secret for desktop clients, it is treated as non-secret and still kept out of the repo.
 
 ## Credential storage
-Refresh tokens in the OS credential store (Windows Credential Manager, macOS Keychain, Secret Service) via the `keyring` crate **(verify)**. Access tokens are memory-only. Never logged, never sent to the frontend.
+Implemented in M2 (`src-tauri/src/secrets.rs`; the `SecretStore` trait has a keyring-backed and an in-memory implementation). Tokens are never accepted from or returned to the frontend. Refresh tokens go in the OS credential store (Windows Credential Manager, macOS Keychain, Secret Service) via the `keyring` crate **(verify)**. Access tokens are memory-only. Never logged, never sent to the frontend.
 
 ## Database (SQLite)
-`rusqlite` or `sqlx` **(verify; leaning rusqlite + refinery migrations)**, WAL mode. Tables: `accounts`, `folders`, `messages` (unique `(account_id, provider_id)`), `message_labels`, `attachments`, `bodies` (lazy), `sync_state` (cursor per account/folder), `pending_actions`, `settings`, `notification_log`. Lists are keyset-paginated by `(date, id)`; the UI virtualises rows. Unified inbox is a query across accounts, with account id on every row, so duplicates are impossible across accounts by key construction.
+`rusqlite` + `rusqlite_migration` (chosen in M2), WAL mode, foreign keys on. Tables: `accounts`, `folders`, `messages` (unique `(account_id, provider_id)`), `message_labels`, `attachments`, `bodies` (lazy), `sync_state` (cursor per account/folder), `pending_actions`, `settings`, `notification_log`. Lists are keyset-paginated by `(date, id)`; the UI virtualises rows. Unified inbox is a query across accounts, with account id on every row, so duplicates are impossible across accounts by key construction.
 
 ## Sync and offline
 One async task per account. Adaptive polling (fast while focused, back-off when idle or on error, jitter). Push (Gmail watch needs Pub/Sub; Graph webhooks need a public endpoint) is out of scope because it needs server infrastructure.
 Actions are written to `pending_actions` first, applied optimistically in the UI marked *pending*, then sent; success clears the mark, failure reverts or surfaces an error with retry. Queue survives restarts; replays are idempotent. The provider is the truth: the next delta overwrites local state, and conflicts (item changed or deleted remotely) resolve to the provider's version with a visible notice.
 
 ## Local data protection
-Strategy under evaluation: SQLCipher-encrypted database with a random key held in the OS credential store, versus relying on OS disk encryption. Decision due in Milestone 2; default plan is SQLCipher **(verify build complexity on Windows)**.
+Decision (M2): the cache is a SQLCipher database (rusqlite feature `bundled-sqlcipher-vendored-openssl`). A random 32-byte key is generated on first run and kept in the OS credential store (Windows Credential Manager verified). If the credential store is unavailable the app fails to start; it never falls back to an unencrypted file. A wrong key or plaintext file is rejected, and a test asserts the file header is not plaintext SQLite. Cost: building OpenSSL from source needs a full Perl (Strawberry Perl on Windows) and a C toolchain; first build takes about 6 minutes. Limit: the key protects against file theft and backup leaks, not against malware running as the same OS user.
 
 ## HTML safety
 Email HTML is untrusted. Sanitise in Rust (`ammonia`) **(verify)** then render in a sandboxed iframe (no scripts, no same-origin) with a strict CSP; remote images/CSS/fonts blocked by default; links open in the system browser after confirmation of the real target; attachments are never executed, only saved or opened on explicit action.

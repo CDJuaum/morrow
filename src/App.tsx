@@ -8,6 +8,7 @@ import { MessageList } from "./components/MessageList";
 import { ReadingPane, type ReplyKind } from "./components/ReadingPane";
 import { Composer, type Draft } from "./components/Composer";
 import { Settings, type Prefs } from "./components/Settings";
+import { call } from "./bridge";
 import { ContextMenu, type MenuItem } from "./components/ContextMenu";
 
 const NAV_W = 232, NAV_W_COLLAPSED = 56, LIST_MIN = 300, READING_MIN = 420;
@@ -17,7 +18,16 @@ const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replac
 
 function usePrefs(): [Prefs, (p: Partial<Prefs>) => void] {
   const [prefs, set] = useState<Prefs>(() => { try { return { ...DEFAULT_PREFS, ...JSON.parse(localStorage.getItem("morrow.prefs") ?? "{}") }; } catch { return DEFAULT_PREFS; } });
-  return [prefs, (p) => set((x) => { const n = { ...x, ...p }; localStorage.setItem("morrow.prefs", JSON.stringify(n)); return n; })];
+  // In the desktop app the database is the source of truth for settings; localStorage is the browser-only fallback.
+  useEffect(() => {
+    call<string | null>("get_setting", { key: "prefs" }).then((v) => { if (v) try { set((x) => ({ ...x, ...JSON.parse(v) })); } catch { /* ignore corrupt value */ } }).catch(() => {});
+  }, []);
+  return [prefs, (p) => set((x) => {
+    const n = { ...x, ...p };
+    localStorage.setItem("morrow.prefs", JSON.stringify(n));
+    call("set_setting", { key: "prefs", value: JSON.stringify(n) }).catch(() => {});
+    return n;
+  })];
 }
 
 export function App() {

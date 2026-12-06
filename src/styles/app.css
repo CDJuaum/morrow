@@ -197,7 +197,7 @@ kbd { font: inherit; font-size: var(--fs-xs); color: var(--text-3); border: 1px 
 .set-hint { font-size: var(--fs-md); color: var(--text-2); max-width: 56ch; }
 .set-control { flex: none; }
 .add-row { display: flex; gap: var(--sp-2); align-items: center; flex-wrap: wrap; margin: var(--sp-3) 0; }
-.tag { font-size: var(--fs-xs); padding: 2px 8px; border-radius: 99px; } .tag.warn { color: var(--danger); background: color-mix(in oklab, var(--danger) 16%, transparent); }
+.tag { font-size: var(--fs-xs); padding: 2px 8px; border-radius: 99px; background: var(--accent-soft); color: var(--accent); } .tag.warn { color: var(--danger); background: color-mix(in oklab, var(--danger) 16%, transparent); }
 .toggle { width: 38px; height: 22px; border-radius: 99px; background: var(--bg-active); position: relative; transition: background var(--dur-fast); }
 .toggle span { position: absolute; top: 3px; left: 3px; width: 16px; height: 16px; border-radius: 50%; background: var(--text-1); transition: transform var(--dur-fast) var(--ease); }
 .toggle.on { background: var(--accent); } .toggle.on span { transform: translateX(16px); background: var(--on-accent); }

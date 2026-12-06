@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { call, type StorageInfo } from "../bridge";
 import { Bell, Database, HardDrive, Info, Keyboard, Palette, RefreshCw, Users, X } from "lucide-react";
 import type { Account, MailState, Provider } from "../state/types";
 import type { Action } from "../state/mail";
@@ -29,6 +30,8 @@ export function Settings({ state, dispatch, prefs, setPrefs, onClose, onToast }:
   const [tab, setTab] = useState<Tab>("accounts");
   const [adding, setAdding] = useState<Provider | null>(null);
   const [confirmRemove, setConfirmRemove] = useState<string | null>(null);
+  const [info, setInfo] = useState<StorageInfo | null>(null);
+  useEffect(() => { if (tab === "storage") call<StorageInfo>("storage_info").then(setInfo).catch(() => setInfo(null)); }, [tab]);
 
   const addAccount = (provider: Provider) => {
     setAdding(provider);
@@ -126,7 +129,15 @@ export function Settings({ state, dispatch, prefs, setPrefs, onClose, onToast }:
           {tab === "storage" && (
             <>
               <h3>Local storage</h3>
-              <Row title="Cached mail" hint="Mock figure. Mail is cached locally for offline reading."><span className="set-title"><Database size={14} /> 38.4 MB</span></Row>
+              {info ? (
+                <>
+                  <Row title="Database" hint={info.dbPath}><span className="set-title"><Database size={14} /> Schema v{info.schemaVersion}</span></Row>
+                  <Row title="Encryption at rest" hint="SQLCipher. The key is generated on first run and kept in the OS credential store."><span className="tag">{info.encrypted ? "Encrypted" : "Not encrypted"}</span></Row>
+                  <Row title="Cached items"><span className="set-title">{info.accounts} accounts · {info.messages} messages</span></Row>
+                </>
+              ) : (
+                <Row title="Cached mail" hint="Browser prototype: figures are mock. The desktop app shows the real database here."><span className="set-title"><Database size={14} /> 38.4 MB</span></Row>
+              )}
               <Row title="Clear local cache" hint="Re-downloads headers on next sync. Does not touch the provider."><button type="button" className="btn" onClick={() => onToast("Mock: cache cleared")}>Clear cache</button></Row>
               <p className="set-hint">Planned: the local database is encrypted at rest with a key held in the operating system credential store.</p>
             </>
