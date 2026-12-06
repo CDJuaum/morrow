@@ -5,7 +5,7 @@ Status: initial direction; to be refined and validated during Milestone 1.
 ## Identity
 - Mark: a folded-ribbon **M**. A cream ribbon forms the V; amber pillars (lighter left, darker right) hold it up, with a soft shadow under the left fold. It reads as a letter fold without being an envelope. Brand colours: amber (#F5BC52 to #D68B27) and cream (#FFF8EA to #F1DFBC) on ink navy. Dark tile #1B2438 to #0E111A, light tile #FBF6EA to #F1E9D8.
 - Assets in `assets/brand/`: `logo-primary-{dark,light}.svg`, `logo-mark-{dark,light}.svg`, `logo-mono.svg` (uses `currentColor`), `app-icon.svg`, `app-icon-light.svg`, `favicon.svg`.
-- Clear space around the logo: at least the dot's diameter ×2. Minimum size: mark 16 px, primary logo 96 px wide.
+- Clear space around the logo: at least a quarter of the mark height. Minimum size: mark 16 px, primary logo 96 px wide.
 - Known shortcut: the wordmark is live `<text>` (Inter, falls back to system UI). Convert to outlines before any release.
 
 ## Colour tokens
