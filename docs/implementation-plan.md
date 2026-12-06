@@ -1,0 +1,39 @@
+# Implementation plan
+
+Status legend: ✅ done · ⏳ next · ☐ not started. Each milestone needs explicit sign-off before the next begins.
+
+## M0 Identity and setup ✅
+Name (Morrow), logo/brand SVGs, docs, public repo, secret scan.
+Acceptance: repo public, no secrets/personal data, docs present.
+
+## M1 Design system and interactive prototype ⏳
+Vite + React + TS app with mock (fictional) data: shell, three-panel layout with resizable panels, nav, message list per reference, selection highlight, reading pane + 75% expanded mode, composer, search, account screens, settings, dark/light themes, responsive collapse, keyboard foundations.
+Tasks: tokens/CSS → shell/layout → list → reading pane → composer → settings/accounts → responsive → shortcuts.
+Acceptance: as in spec §16 M1. Test: component tests for selection and layout state; manual visual review at 3 window sizes. **Needs approval before M2.**
+
+## M2 Application foundation ☐
+Tauri 2 integration, SQLite + migrations, models, keychain storage, provider trait, settings persistence. Depends on M1 approval.
+Acceptance: restarts persist data; secrets only in keychain. Tests: migration and store unit tests.
+
+## M3 Gmail ☐ · M4 Outlook ☐
+OAuth + full operation list from spec. Depends on M2 and registered OAuth apps (user supplies client IDs locally).
+Acceptance: every operation verified round-trip against a real account. Tests: provider mapping unit tests with recorded fictional fixtures + manual live checklist.
+
+## M5 Unified inbox ☐
+Multi-account queries, filters, unified search, account-safe actions. Acceptance: operations never touch the wrong account (test with two accounts per provider).
+
+## M6 Sync and offline ☐
+Background sync, retry, action queue, restart recovery, conflicts. Acceptance: network cut mid-action loses nothing.
+
+## M7 Complete email experience ☐
+Rich-text composer, draft sync, attachments, notifications (dedup, per-account), shortcuts, multi-select.
+
+## M8 Security, testing, distribution ☐
+Auth/permission/HTML-sanitisation/credential review, large-mailbox and offline testing, profiling, Windows packaging, macOS/Linux build validation. No release before all acceptance criteria are met.
+
+## Known limitations / open decisions
+- No licence chosen (needs explicit approval).
+- Wordmark must be outlined before release.
+- Google OAuth Testing-mode 7-day refresh-token expiry; verification needed for broader use.
+- DB encryption approach decided in M2.
+- Trademark clearance for "Morrow" not performed.

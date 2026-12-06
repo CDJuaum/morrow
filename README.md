@@ -1,0 +1,45 @@
+<p align="center">
+  <img src="assets/brand/logo-primary-light.svg#gh-light-mode-only" height="56" alt="Morrow">
+  <img src="assets/brand/logo-primary-dark.svg#gh-dark-mode-only" height="56" alt="Morrow">
+</p>
+
+# Morrow
+
+A premium, minimalist, cross-platform desktop email client for Gmail and Microsoft Outlook accounts, unified in one calm interface.
+
+> **Status: pre-alpha, design phase.** Nothing here is production-ready and there are no releases. Milestone 0 (identity, docs) is done; Milestone 1 (interactive prototype with mock data) is next. No email provider is connected yet.
+
+## What it is
+
+An email client, not a productivity suite. Open it, scan a unified inbox across all your accounts, read, reply, move on. No ads, no subscriptions, no application account, no telemetry. Your mail is synced directly with the provider and cached locally on your machine.
+
+## Platforms
+
+- Windows (primary development and testing target)
+- macOS and Linux (supported architecture and build targets)
+
+## Providers
+
+- Gmail via the official Gmail API
+- Microsoft Outlook / Microsoft 365 via Microsoft Graph
+- Multiple accounts of each, behind a provider-neutral abstraction
+
+## Stack
+
+Tauri 2 · Rust · React + TypeScript · SQLite · OAuth 2.0 (PKCE) · OS-native credential storage. Details and reasoning in [architecture](docs/architecture.md).
+
+## Documentation
+
+- [Product specification](docs/product-spec.md)
+- [Naming decision](docs/naming.md)
+- [Design system](docs/design.md)
+- [Architecture](docs/architecture.md)
+- [Implementation plan](docs/implementation-plan.md)
+
+## Privacy and security
+
+No secrets, tokens, OAuth client secrets, personal addresses or real mail data are ever committed. Development fixtures are fictional. See the security section of the architecture doc.
+
+## License
+
+None yet. Until one is chosen, all rights are reserved by the author.
