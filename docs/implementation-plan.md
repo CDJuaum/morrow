@@ -6,10 +6,11 @@ Status legend: ✅ done · ⏳ next · ☐ not started. Each milestone needs exp
 Name (Morrow), logo/brand SVGs, docs, public repo, secret scan.
 Acceptance: repo public, no secrets/personal data, docs present.
 
-## M1 Design system and interactive prototype ⏳
+## M1 Design system and interactive prototype ✅ (awaiting approval)
 Vite + React + TS app with mock (fictional) data: shell, three-panel layout with resizable panels, nav, message list per reference, selection highlight, reading pane + 75% expanded mode, composer, search, account screens, settings, dark/light themes, responsive collapse, keyboard foundations.
 Tasks: tokens/CSS → shell/layout → list → reading pane → composer → settings/accounts → responsive → shortcuts.
 Acceptance: as in spec §16 M1. Test: component tests for selection and layout state; manual visual review at 3 window sizes. **Needs approval before M2.**
+Status: built (Vite + React + TS, mock data in `src/data/mock.ts`, pure state in `src/state/mail.ts` with 7 unit tests). Verified by interaction in a browser: selection, 75% expanded pane, folder/account navigation, theme switch, composer reply/send/autosave, settings and accounts, stacked layout with drawer. Not done: virtualised list (mock data is small), drag-and-drop, real focus-trap in dialogs, provider-specific folder semantics beyond labels.
 
 ## M2 Application foundation ☐
 Tauri 2 integration, SQLite + migrations, models, keychain storage, provider trait, settings persistence. Depends on M1 approval.

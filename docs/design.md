@@ -9,23 +9,27 @@ Status: initial direction; to be refined and validated during Milestone 1.
 - Minimum size: mark 16 px, primary logo 96 px wide.
 
 ## Colour tokens
-Single UI accent. Currently indigo-violet, from the reference's selection colour.
+Source of truth: `src/styles/tokens.css` (the only file allowed to hold raw colour values; components use `var(--token)`). Accent: violet `#A78BFA` on dark, a deeper `#6544D4` on light for text contrast. Dark background `#0D0F18`.
 
 | Token | Dark | Light |
 |---|---|---|
-| `--bg-app` | `#12151F` | `#F6F3EC` (warm ivory) |
-| `--bg-nav` | `#0E111A` | `#EFEBE2` |
-| `--bg-list` | `#171B27` | `#FBFAF6` |
-| `--bg-reading` | `#1B2030` | `#FFFFFF` |
-| `--separator` | `#FFFFFF14` | `#14171F14` |
-| `--text-primary` | `#F3F1EC` | `#14171F` |
-| `--text-secondary` | `#A3A8B8` | `#555B6B` |
-| `--text-muted` | `#767C90` | `#8A8F9E` |
-| `--accent` | `#6246FF` | `#5B45FF` |
-| `--accent-selected-bg` | `#5B3BFF` | `#5B45FF` |
-| `--danger` | `#F26D6D` | `#C8403F` |
+| `--bg-app` / `--bg-list` | `#0D0F18` | `#F6F4EE` / `#FAF8F3` |
+| `--bg-nav` | `#0A0C13` | `#EEEBE3` |
+| `--bg-reading` | `#12151F` | `#FFFFFF` |
+| `--bg-raised` (menus, composer) | `#181C29` | `#FFFFFF` |
+| `--bg-hover` / `--bg-active` | white 5% / 8% | ink 7% / 10% |
+| `--separator` | white 7% | ink 10% |
+| `--text-1` / `-2` / `-3` | `#F2F1F6` / `#A6AABD` / `#7B8095` | `#16181F` / `#565B6D` / `#6E7387` |
+| `--accent` | `#A78BFA` | `#6544D4` |
+| `--on-accent` (text on accent fills) | `#0D0F18` | `#FFFFFF` |
+| `--selection-bg` | accent mixed 66% with black | = accent |
+| `--selection-text` | `#FFFFFF` | `#FFFFFF` |
+| `--account-1…4` | blue, teal, pink, sand (account dots) | deeper equivalents |
+| `--danger` / `--success` | `#F28B8B` / `#7FD6A4` | `#C23B3B` / `#1F8A57` |
 
-Avoid pure black. Account identity uses a small set of desaturated hues (dot beside the sender), never full-row colour.
+Contrast checks (WCAG): dark accent on app bg 7.0:1; white on dark selection fill 5.6:1; dark `--text-3` on bg 4.9:1; light accent on list bg 5.9:1; light `--text-2` 6.4:1. Decision: white text on #A78BFA itself would be 2.7:1, so the selected row uses a darker mix of the accent, and `--on-accent` is dark ink on the bright dark-theme accent (buttons, compose).
+
+Avoid pure black. Account identity uses small dots (`--account-N`) beside the sender, never full-row colour.
 
 ## Typography
 Inter (variable), system-ui fallback. Scale: 11 / 12 / 13 / 14 (body) / 16 (sender, subject) / 20 (reading subject). Weights 400/500/600. Line height 1.5 body, 1.35 list. Unread = sender and subject at 600 with primary colour; read = 400/secondary.
@@ -53,4 +57,4 @@ Dedicated window/overlay, From (account) selector always visible at top with the
 120–200 ms, ease-out; panel resize springs only on release. Respect `prefers-reduced-motion`. No animation on list scroll or selection change beyond a 100 ms background fade.
 
 ## Interaction
-Visible 2 px accent focus ring. Shortcuts (initial): `j/k` next/prev, `Enter` open, `e` archive, `#` delete, `r` reply, `a` reply all, `f` forward, `s` star, `u` mark unread, `c` compose, `/` search, `Ctrl+K` account switch.
+Visible 2 px accent focus ring. Shortcuts (initial): `j/k` next/prev, `Enter` open, `e` archive, `#` delete, `r` reply, `a` reply all, `f` forward, `s` star, `u` mark read/unread, `x` multi-select, `z` expand reading pane, `c` compose, `/` search.

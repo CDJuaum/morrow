@@ -44,7 +44,7 @@ Strategy under evaluation: SQLCipher-encrypted database with a random key held i
 Email HTML is untrusted. Sanitise in Rust (`ammonia`) **(verify)** then render in a sandboxed iframe (no scripts, no same-origin) with a strict CSP; remote images/CSS/fonts blocked by default; links open in the system browser after confirmation of the real target; attachments are never executed, only saved or opened on explicit action.
 
 ## Frontend libraries (candidates)
-Virtual list: `@tanstack/react-virtual`. Composer: TipTap (ProseMirror). State: Zustand. Notifications: Tauri notification plugin. Build: Vite. CSS: plain CSS with custom properties (tokens in design.md). Each choice is re-evaluated before adoption; avoid adding anything the platform already provides.
+Virtual list: `@tanstack/react-virtual`. Composer: TipTap (ProseMirror). State: Zustand. Notifications: Tauri notification plugin. Build: Vite. CSS: plain CSS with custom properties (tokens in design.md). M1 actually uses: React, Vite, `lucide-react` (icons), `@fontsource-variable/inter` (self-hosted font), Vitest. TanStack Virtual, TipTap and Zustand were deferred: the M1 list is small, the composer uses a plain `contentEditable` stand-in, and a reducer was enough for state. Each choice is re-evaluated before adoption; avoid adding anything the platform already provides.
 
 ## Errors
 Typed errors in Rust (`thiserror`) mapped to a small set of UI states: auth-required, offline, rate-limited, provider-error, conflict. No silent failure; every failed action stays visible until retried or dismissed.

@@ -1,0 +1,66 @@
+/* The ONLY file allowed to contain raw colour values. Mirror changes in docs/design.md. */
+
+:root {
+  --font-sans: "Inter Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --fs-xs: 11px; --fs-sm: 12px; --fs-md: 13px; --fs-base: 14px; --fs-lg: 16px; --fs-xl: 20px;
+  --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px; --sp-5: 24px; --sp-6: 32px;
+  --radius-sm: 6px; --radius-md: 10px;
+  --dur-fast: 120ms; --dur: 200ms; --ease: cubic-bezier(.2, .7, .2, 1);
+  --nav-w: 232px; --nav-w-collapsed: 56px;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg-app: #0D0F18;
+  --bg-nav: #0A0C13;
+  --bg-list: #0D0F18;
+  --bg-reading: #12151F;
+  --bg-raised: #181C29;
+  --bg-hover: #FFFFFF0D;
+  --bg-active: #FFFFFF14;
+  --separator: #FFFFFF12;
+  --text-1: #F2F1F6;
+  --text-2: #A6AABD;
+  --text-3: #7B8095;
+  --accent: #A78BFA;
+  --accent-soft: #A78BFA24;
+  --on-accent: #0D0F18;
+  --selection-bg: color-mix(in oklab, var(--accent) 66%, #000000);
+  --selection-text: #FFFFFF;
+  --danger: #F28B8B;
+  --success: #7FD6A4;
+  --scrim: #05060ACC;
+  --account-1: #8FB8FF;
+  --account-2: #7FD6C0;
+  --account-3: #F2A7C3;
+  --account-4: #F0C27A;
+  --shadow: 0 12px 40px #00000080;
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+  --bg-app: #F6F4EE;
+  --bg-nav: #EEEBE3;
+  --bg-list: #FAF8F3;
+  --bg-reading: #FFFFFF;
+  --bg-raised: #FFFFFF;
+  --bg-hover: #14172011;
+  --bg-active: #1417201A;
+  --separator: #1417201A;
+  --text-1: #16181F;
+  --text-2: #565B6D;
+  --text-3: #6E7387;
+  --accent: #6544D4;
+  --accent-soft: #6544D41A;
+  --on-accent: #FFFFFF;
+  --selection-bg: var(--accent);
+  --selection-text: #FFFFFF;
+  --danger: #C23B3B;
+  --success: #1F8A57;
+  --scrim: #1417209E;
+  --account-1: #2F6FD6;
+  --account-2: #178A72;
+  --account-3: #C2417A;
+  --account-4: #B07612;
+  --shadow: 0 12px 40px #14172033;
+}
