@@ -12,12 +12,12 @@ Tasks: tokens/CSS → shell/layout → list → reading pane → composer → se
 Acceptance: as in spec §16 M1. Test: component tests for selection and layout state; manual visual review at 3 window sizes. **Needs approval before M2.**
 Status: built (Vite + React + TS, mock data in `src/data/mock.ts`, pure state in `src/state/mail.ts` with 7 unit tests). Verified by interaction in a browser: selection, 75% expanded pane, folder/account navigation, theme switch, composer reply/send/autosave, settings and accounts, stacked layout with drawer. Not done: virtualised list (mock data is small), drag-and-drop, real focus-trap in dialogs, provider-specific folder semantics beyond labels.
 
-## M2 Application foundation ✅ (awaiting review)
+## M2 Application foundation ✅ (approved)
 Tauri 2 integration, SQLite + migrations, models, keychain storage, provider trait, settings persistence. Depends on M1 approval.
 Acceptance: restarts persist data; secrets only in keychain. Tests: migration and store unit tests.
 Status: Tauri 2 shell (`src-tauri/`), encrypted SQLite with migration v1 (accounts, folders, messages, labels, bodies, attachments, sync_state, pending_actions, settings), models, `SecretStore`, `Provider` trait with Gmail/Graph stubs, commands (accounts, messages page, settings, storage info). 9 Rust tests pass plus 1 real credential-store test (`cargo test -- --ignored`). Verified: the desktop app launches, creates an encrypted DB file and a Credential Manager entry. Not verified: UI-to-backend calls inside the desktop window, macOS/Linux builds. Not done: provider logic, OAuth, account creation UI (current create_account is a stub), sync.
 
-## M3 Gmail ☐ · M4 Outlook ☐
+## M3 Gmail ⏳ planned (see [m3-gmail-plan.md](m3-gmail-plan.md)) · M4 Outlook ☐
 OAuth + full operation list from spec. Depends on M2 and registered OAuth apps (user supplies client IDs locally).
 Acceptance: every operation verified round-trip against a real account. Tests: provider mapping unit tests with recorded fictional fixtures + manual live checklist.
 
