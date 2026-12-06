@@ -1,6 +1,6 @@
 <p align="center">
-  <img src="assets/brand/logo-primary-light.svg#gh-light-mode-only" height="56" alt="Morrow">
-  <img src="assets/brand/logo-primary-dark.svg#gh-dark-mode-only" height="56" alt="Morrow">
+  <img src="assets/brand/logo-primary-black.png#gh-light-mode-only" height="56" alt="Morrow">
+  <img src="assets/brand/logo-primary-white.png#gh-dark-mode-only" height="56" alt="Morrow">
 </p>
 
 # Morrow

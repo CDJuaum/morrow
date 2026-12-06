@@ -3,13 +3,13 @@
 Status: initial direction; to be refined and validated during Milestone 1.
 
 ## Identity
-- Mark: a folded-ribbon **M**. A cream ribbon forms the V; amber pillars (lighter left, darker right) hold it up, with a soft shadow under the left fold. It reads as a letter fold without being an envelope. Brand colours: amber (#F5BC52 to #D68B27) and cream (#FFF8EA to #F1DFBC) on ink navy. Dark tile #1B2438 to #0E111A, light tile #FBF6EA to #F1E9D8.
-- Assets in `assets/brand/`: `logo-primary-{dark,light}.svg`, `logo-mark-{dark,light}.svg`, `logo-mono.svg` (uses `currentColor`), `app-icon.svg`, `app-icon-light.svg`, `favicon.svg`.
-- Clear space around the logo: at least a quarter of the mark height. Minimum size: mark 16 px, primary logo 96 px wide.
-- Known shortcut: the wordmark is live `<text>` (Inter, falls back to system UI). Convert to outlines before any release.
+- Mark: a folded-ribbon **M** (a letter fold without being an envelope), strictly monochrome: white on black or black on white. No amber or other colour accent in the logo.
+- Assets in `assets/brand/` (PNG, transparent): `logo-primary-{white,black}.png`, `logo-mark-{white,black}.png`, plus flat `*-white-on-black.png` / `*-black-on-white.png`, `app-icon-dark.png` (white on black), `app-icon-light.png` (black on white), `favicon.png`.
+- Known limitation: the logo was derived from a generated raster, so it is not vector. Redraw as SVG before release or for sizes above ~1000 px.
+- Minimum size: mark 16 px, primary logo 96 px wide.
 
 ## Colour tokens
-Single UI accent. Currently indigo-violet, from the reference's selection colour. Open question: switch it to the logo amber so brand and UI match.
+Single UI accent. Currently indigo-violet, from the reference's selection colour.
 
 | Token | Dark | Light |
 |---|---|---|
